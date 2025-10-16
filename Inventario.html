@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario de Equipos</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 30px; }
+    h2 { color: #333; }
+    form { background: white; padding: 20px; border-radius: 8px; max-width: 400px; }
+    label { display: block; margin-top: 10px; }
+    input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 15px; background: #007BFF; color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; width: 100%; }
+    button:hover { background: #0056b3; }
+    #mensaje { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>Registro de Inventario</h2>
+  <form id="inventarioForm">
+    <label for="Nombre">Nombre:</label>
+    <input type="text" id="Nombre" name="Nombre" required>
+
+    <label for="area">Área:</label>
+    <input type="text" id="area" name="area" required>
+
+    <label for="marca">Marca:</label>
+    <input type="text" id="marca" name="marca" required>
+
+    <label for="modelo">Modelo:</label>
+    <input type="text" id="modelo" name="modelo" required>
+
+    <label for="serie">Número de Serie:</label>
+    <input type="text" id="serie" name="serie" required>
+
+    <label for="ubicacion">Ubicación:</label>
+    <input type="text" id="ubicacion" name="ubicacion" required>
+
+    <button type="submit">Agregar al Inventario</button>
+  </form>
+
+  <p id="mensaje"></p>
+
+  <script>
+    const form = document.getElementById("inventarioForm");
+    const mensaje = document.getElementById("mensaje");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const datos = {
+        Nombre: form.Nombre.value,
+        area: form.area.value,
+        marca: form.marca.value,
+        modelo: form.modelo.value,
+        serie: form.serie.value,
+        ubicacion: form.ubicacion.value
+      };
+
+      try {
+        const url = "https://script.google.com/macros/s/AKfycbzQBTcAX8Z-aKDh0huY63uUKo8yzD5yQ3audGaBv3Z30UKWbeXVAnK2jTf8XkfAujKJKQ/exec";
+
+        const respuesta = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos)
+        });
+
+        if (!respuesta.ok) throw new Error("Error en la solicitud");
+
+        mensaje.textContent = "✅ Datos enviados correctamente al inventario.";
+        mensaje.style.color = "green";
+        form.reset();
+      } catch (error) {
+        console.error(error);
+        mensaje.textContent = "❌ Error al enviar los datos.";
+        mensaje.style.color = "red";
+      }
+    });
+  </script>
+
+</body>
+</html>
